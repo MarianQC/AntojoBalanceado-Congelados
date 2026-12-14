@@ -1,0 +1,90 @@
+/* =====================================================
+   responsive.css  ->  adaptación a portátil, tablet y móvil
+   ===================================================== */
+
+/* ---------- Portátil pequeño / tablet horizontal ---------- */
+@media (max-width: 1100px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .hero-copy { text-align: center; }
+  .hero-copy .lead { margin-inline: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-visual { width: min(100%, 520px); }
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); row-gap: 2.2rem; }
+}
+
+/* ---------- Menú móvil y tablet vertical ---------- */
+@media (max-width: 920px) {
+  .nav-toggle { display: inline-flex; }
+  .main-nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 1rem;
+    padding: 1rem 1.25rem 1.5rem; background: var(--verde-barra);
+    box-shadow: var(--shadow-md);
+    max-height: 0; padding-block: 0; overflow: hidden; visibility: hidden; opacity: 0;
+    transition: max-height .45s var(--ease), opacity .3s, padding .3s, visibility .45s;
+  }
+  .main-nav.is-open { max-height: 80vh; padding-block: 1rem 1.5rem; visibility: visible; opacity: 1; }
+  .main-nav ul { flex-direction: column; gap: 0; }
+  .main-nav li a { padding: .9rem .5rem; font-size: 1.05rem; border-bottom: 1px solid rgba(36, 91, 67, .15); }
+  .main-nav li a::after { display: none; }
+  .nav-contact-link { display: block; }
+  .btn-nav { width: 100%; }
+
+  .two-col, .contact-grid { grid-template-columns: 1fr; }
+  .presentation-media { max-width: 620px; margin-inline: auto; width: 100%; }
+  .keywords-grid { grid-template-columns: 1fr; }
+  .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+  .benefit-card, .benefit-card:nth-child(4), .benefit-card:nth-child(5) { grid-column: auto; }
+  .benefit-card:nth-child(5) { grid-column: 1 / -1; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-wide { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16 / 9; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
+  .modal-card { grid-template-columns: 1fr; }
+  .modal-media img { max-height: 300px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 1.6rem; }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 640px) {
+  body { font-size: 1rem; }
+  :root { --header-h: 66px; }
+  .brand img { height: 44px; }
+  .hero { padding-top: calc(var(--header-h) + 1.8rem); padding-bottom: 3rem; }
+  .hero-actions .btn { width: 100%; }
+  .hero-ring { display: none; }
+  .carousel-viewport { aspect-ratio: 1 / 1; }
+  .carousel-btn { width: 40px; height: 40px; margin-top: -40px; }
+  .cards-grid { grid-template-columns: 1fr; gap: 1.4rem; }
+  .benefits-grid, .steps, .gallery-grid { grid-template-columns: 1fr; }
+  .benefit-card:nth-child(5) { grid-column: auto; }
+  .gallery-wide { aspect-ratio: 4 / 3; }
+  .field-row { grid-template-columns: 1fr; gap: 0; }
+  .ready-note { flex-direction: column; text-align: center; }
+  .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom .container { flex-direction: column; text-align: center; }
+  .success-actions .btn { width: 100%; }
+  .whatsapp-float { right: .9rem; bottom: .9rem; width: 56px; height: 56px; }
+  .chip-float { left: .5rem; }
+  .stores-list { gap: .7rem; }
+  .store { width: 150px; height: 100px; }
+  .store img { max-height: 58px; }
+  .modal { padding: 0; align-items: flex-end; }
+  .modal-card { max-height: 94vh; border-radius: var(--radius) var(--radius) 0 0; }
+  .modal-body { padding: 1.4rem 1.2rem; }
+  .to-top { right: .9rem; bottom: 4.9rem; }
+}
+
+/* ---------- Pantallas muy pequeñas ---------- */
+@media (max-width: 360px) {
+  .container { width: calc(100% - 1.5rem); }
+  h1 { font-size: 1.75rem; }
+}
+
+/* ---------- Dispositivos táctiles: sin efectos hover persistentes ---------- */
+@media (hover: none) {
+  .product-card:hover, .benefit-card:hover, .step:hover, .keyword-card:hover { transform: none; }
+  .gallery-item figcaption { opacity: 1; transform: none; }
+  .store-ext { opacity: 1; transform: none; }
+}
